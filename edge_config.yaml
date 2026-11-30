@@ -1,0 +1,90 @@
+# Sports Edge Monitor - settings
+# Edit this file to change what gets watched. No code changes needed.
+
+# Leagues to watch. Key = short name, value = ESPN path + The Odds API key.
+# Turn a league off by setting enabled: false (saves Odds API credits in the off-season).
+leagues:
+  nfl:
+    enabled: true
+    espn: football/nfl
+    odds_key: americanfootball_nfl
+  ncaaf:
+    enabled: true
+    espn: football/college-football
+    odds_key: americanfootball_ncaaf
+  nba:
+    enabled: true
+    espn: basketball/nba
+    odds_key: basketball_nba
+  ncaab:
+    enabled: false
+    espn: basketball/mens-college-basketball
+    odds_key: basketball_ncaab
+  mlb:
+    enabled: false
+    espn: baseball/mlb
+    odds_key: baseball_mlb
+  nhl:
+    enabled: false
+    espn: hockey/nhl
+    odds_key: icehockey_nhl
+
+# Extra RSS feeds (news + injury wires). {league} is filled with the short name above.
+# A feed that fails is skipped, the rest keep working.
+rss_feeds:
+  - name: ESPN
+    url: https://www.espn.com/espn/rss/{league}/news
+  - name: CBS Sports
+    url: https://www.cbssports.com/rss/headlines/{league}/
+  - name: RotoWire
+    url: https://www.rotowire.com/rss/news.php?sport={LEAGUE}
+  - name: Yahoo Sports
+    url: https://sports.yahoo.com/{league}/rss/
+
+# Teams / players you care about most. Any headline that mentions one gets a score boost.
+watchlist:
+  - Dallas Cowboys
+  - Houston Texans
+  - San Antonio Spurs
+  - Texas Longhorns
+  - Texas A&M
+
+news:
+  # Only send an alert when a story scores at least this much (see keywords below).
+  alert_min_score: 3
+  # Ignore stories older than this many hours.
+  max_age_hours: 24
+  watchlist_boost: 2
+
+# Betting-relevant phrases and how much each one is worth.
+keywords:
+  3: ["ruled out", "will not play", "won't play", "out for the season", "season-ending",
+      "torn", "ACL", "Achilles", "suspended", "inactive", "placed on IR", "injured reserve",
+      "will start", "to start", "starting quarterback", "benched", "traded",
+      "load management", "resting", "did not practice", "DNP", "out indefinitely", "out Sunday",
+      "out Monday", "out Thursday", "out tonight"]
+  2: ["questionable", "doubtful", "game-time decision", "limited practice", "illness",
+      "concussion", "protocol", "weather", "wind", "snow", "heavy rain", "line move",
+      "sharp money", "trade", "betting line", "odds shift", "coach fired", "interim coach"]
+  1: ["injury", "injured", "hamstring", "ankle", "knee", "shoulder", "back spasms",
+      "returns", "activated", "upgraded", "downgraded", "status"]
+
+odds:
+  # The Odds API settings. Free plan = 500 credits/month.
+  # Cost per run = leagues x markets x regions. 3 leagues x 2 markets x 1 region = 6 credits,
+  # x 2 runs a day x 30 days = 360 credits (fits the free 500). Add "totals" if you move to a paid plan.
+  regions: us
+  markets: [h2h, spreads]
+  # Books treated as "sharp" (most accurate). If any are present, fair odds come from them.
+  # Pinnacle needs regions: us,eu (doubles the credit cost).
+  sharp_books: [pinnacle, circasports, lowvig, betonlineag]
+  # Need at least this many books quoting the exact same line to judge value.
+  min_books: 4
+  # Alert when the best price beats the fair price by this % expected value.
+  min_ev_percent: 2.0
+  # Line-move alerts (change from the first price we saw).
+  spread_move_points: 1.0
+  total_move_points: 1.5
+  moneyline_move_prob: 0.04   # 4 percentage points of implied probability
+  # Only look at games starting within this many hours.
+  lookahead_hours: 72
